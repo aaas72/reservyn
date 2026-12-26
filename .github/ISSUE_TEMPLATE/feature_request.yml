@@ -1,0 +1,35 @@
+name: Feature Request
+description: Propose a new feature or improvement for Reservyn
+title: "[Feature]: "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Opportunity
+      description: What user need or marketplace problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: How should this work in Reservyn?
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Contributor Track
+      options:
+        - auction-engine
+        - live-rooms
+        - payments
+        - shipping
+        - trust-and-safety
+        - design
+        - documentation
+        - i18n
+        - testing
+    validations:
+      required: true

@@ -1,0 +1,30 @@
+name: Good First Issue
+description: Starter task scoped for new contributors and Winter of Code participants
+title: "[Good First Issue]: "
+labels: ["good first issue", "help wanted"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Task Summary
+      description: Short overview of what needs to be done.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Relevant Files
+      description: Paths to files likely involved.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Checklist of what "done" looks like.
+      placeholder: |
+        - [ ] Implementation complete
+        - [ ] Unit tests added
+        - [ ] `npm run lint`, `npm run typecheck`, `npm run test:run` pass
+    validations:
+      required: true
