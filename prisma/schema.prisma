@@ -1,0 +1,240 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  BUYER
+  SELLER
+  ADMIN
+}
+
+enum AuctionType {
+  TIMED
+  LIVE
+}
+
+enum AuctionStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  SOLD
+  UNSOLD_NO_BIDS
+  UNSOLD_RESERVE_NOT_MET
+  CANCELLED
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  ESCROW_HELD
+  SHIPPED
+  DELIVERED
+  COMPLETED
+  DISPUTED
+  REFUNDED
+}
+
+enum DisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED_BUYER
+  RESOLVED_SELLER
+  CLOSED
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWED
+  ACTION_TAKEN
+  DISMISSED
+}
+
+model User {
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @unique
+  city        String?
+  role        UserRole @default(BUYER)
+  isVerified  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  auctionsSold    Auction[]   @relation("SellerAuctions")
+  auctionsWon     Auction[]   @relation("WinnerAuctions")
+  bids            Bid[]
+  watchlist       Watchlist[]
+  ordersAsBuyer   Order[]     @relation("BuyerOrders")
+  ordersAsSeller  Order[]     @relation("SellerOrders")
+  ratingsGiven    Rating[]    @relation("RatingsGiven")
+  ratingsReceived Rating[]    @relation("RatingsReceived")
+  disputesOpened  Dispute[]   @relation("DisputeOpener")
+  reportsFiled    Report[]    @relation("ReportAuthor")
+  auditLogs       AuditLog[]
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  auctions    Auction[]
+}
+
+model Auction {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  description    String
+  condition      String
+  city           String
+  imageUrl       String?
+  type           AuctionType   @default(TIMED)
+  status         AuctionStatus @default(ACTIVE)
+  startingPrice  Int
+  reservePrice   Int?
+  currentPrice   Int
+  currentMaxBid  Int           @default(0)
+  bidCount       Int           @default(0)
+  startsAt       DateTime      @default(now())
+  endsAt         DateTime
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  sellerId String
+  seller   User   @relation("SellerAuctions", fields: [sellerId], references: [id])
+
+  winnerId String?
+  winner   User?   @relation("WinnerAuctions", fields: [winnerId], references: [id])
+
+  bids      Bid[]
+  watchlist Watchlist[]
+  order     Order?
+  reports   Report[]
+
+  @@index([status, endsAt])
+  @@index([categoryId])
+}
+
+model Bid {
+  id             String   @id @default(cuid())
+  amount         Int
+  maxProxyAmount Int
+  isProxyAutoBid Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  auctionId String
+  auction   Auction @relation(fields: [auctionId], references: [id], onDelete: Cascade)
+
+  bidderId String
+  bidder   User   @relation(fields: [bidderId], references: [id])
+
+  @@index([auctionId, createdAt])
+}
+
+model Watchlist {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  auctionId String
+  auction   Auction @relation(fields: [auctionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, auctionId])
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  finalAmount    Int
+  platformFee    Int         @default(0)
+  status         OrderStatus @default(PENDING_PAYMENT)
+  paymentRef     String?
+  trackingNumber String?
+  courierName    String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  auctionId String  @unique
+  auction   Auction @relation(fields: [auctionId], references: [id])
+
+  buyerId String
+  buyer   User   @relation("BuyerOrders", fields: [buyerId], references: [id])
+
+  sellerId String
+  seller   User   @relation("SellerOrders", fields: [sellerId], references: [id])
+
+  ratings  Rating[]
+  disputes Dispute[]
+}
+
+model Rating {
+  id        String   @id @default(cuid())
+  score     Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  fromUserId String
+  fromUser   User   @relation("RatingsGiven", fields: [fromUserId], references: [id])
+
+  toUserId String
+  toUser   User   @relation("RatingsReceived", fields: [toUserId], references: [id])
+
+  @@unique([orderId, fromUserId])
+}
+
+model Dispute {
+  id         String        @id @default(cuid())
+  reason     String
+  details    String
+  status     DisputeStatus @default(OPEN)
+  resolution String?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  openedById String
+  openedBy   User   @relation("DisputeOpener", fields: [openedById], references: [id])
+}
+
+model Report {
+  id        String       @id @default(cuid())
+  reason    String
+  details   String?
+  status    ReportStatus @default(OPEN)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  auctionId String
+  auction   Auction @relation(fields: [auctionId], references: [id], onDelete: Cascade)
+
+  reporterId String
+  reporter   User   @relation("ReportAuthor", fields: [reporterId], references: [id])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  actorId String?
+  actor   User?   @relation(fields: [actorId], references: [id])
+
+  @@index([entityType, entityId])
+}
