@@ -48,3 +48,26 @@ export const stubEscrowAdapter: PaymentEscrowAdapter = {
     };
   },
 };
+
+const ALLOWED_ESCROW_TRANSITIONS: Record<EscrowHoldStatus, readonly EscrowHoldStatus[]> = {
+  INITIATED: ["HELD", "REFUNDED"],
+  HELD: ["RELEASED", "REFUNDED"],
+  RELEASED: [],
+  REFUNDED: [],
+};
+
+export function canTransitionEscrow(
+  from: EscrowHoldStatus,
+  to: EscrowHoldStatus,
+): boolean {
+  return ALLOWED_ESCROW_TRANSITIONS[from].includes(to);
+}
+
+export function assertEscrowTransition(
+  from: EscrowHoldStatus,
+  to: EscrowHoldStatus,
+): void {
+  if (!canTransitionEscrow(from, to)) {
+    throw new Error(`Invalid escrow transition from ${from} to ${to}.`);
+  }
+}
