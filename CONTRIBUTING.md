@@ -46,7 +46,7 @@ Keep commits focused and atomic.
 
 ## Pull Request Checklist
 
-Before opening or updating a PR, verify:
+When you open a Pull Request on GitHub, the [PR template](./.github/pull_request_template.md) will load automatically. Please fill out every section (including the **AI Usage Disclosure**) and verify:
 
 - [ ] Your branch is up to date with `main`.
 - [ ] `npm run lint` passes with zero errors.
