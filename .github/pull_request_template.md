@@ -11,6 +11,19 @@ Fixes #
 - [ ] Auction engine / money / closing / dispute change (requires extra tests & review)
 - [ ] Documentation / i18n / design
 
+## AI Usage Disclosure
+
+Please select where AI tools were used in this PR:
+
+- [ ] None (written completely manually)
+- [ ] Code generation
+- [ ] Testing / test cases
+- [ ] Research / codebase understanding
+- [ ] Documentation / copy
+
+If AI was used, confirm below:
+- [ ] I have read, understood, and manually verified all AI-assisted changes and tests.
+
 ## Checklist
 
 - [ ] `npm run lint` passes
