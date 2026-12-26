@@ -4,7 +4,7 @@
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](./LICENSE)
 [![Winter of Code](https://img.shields.io/badge/Winter%20of%20Code-Contributor%20Friendly-emerald.svg)](#winter-of-code-contributor-note)
-[![CI Status](https://img.shields.io/badge/CI-Placeholder-lightgrey.svg)](#)
+[![CI](https://github.com/yashmehla/reservyn/actions/workflows/ci.yml/badge.svg)](https://github.com/yashmehla/reservyn/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 ## What is Reservyn
