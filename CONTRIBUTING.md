@@ -1,0 +1,76 @@
+# Contributing to Reservyn
+
+Thank you for helping build Reservyn, an open source consumer auction portal for India. Whether you are fixing a typo, writing unit tests for proxy bidding, designing accessible components, or translating copy, your work is welcome here.
+
+Please read our [Code of Conduct](./CODE_OF_CONDUCT.md) before participating.
+
+## How to Pick an Issue
+
+1. Browse the [Issues](https://github.com/yashmehla/reservyn/issues) tab and filter by labels such as `good first issue`, `help wanted`, or a track label (`auction-engine`, `design`, `documentation`, `testing`).
+2. Read the issue description and linked docs carefully.
+3. Leave a short comment asking to be assigned or explaining your approach before starting work, so two contributors do not duplicate effort.
+4. Wait for a maintainer or track lead to assign you if the issue is complex. For small `good first issue` items, you can start right away after commenting.
+
+## Good First Issue Flow
+
+1. Fork the repository to your GitHub account.
+2. Clone your fork locally and create a feature branch from `main`.
+3. Follow the local setup steps in [README.md](./README.md).
+4. Make your changes and add or update tests.
+5. Run lint, typecheck, and tests locally.
+6. Open a Pull Request referencing the issue number (for example, `Fixes #12`).
+
+## Branch Naming
+
+Use clear, lowercase, hyphen-separated branch names with a type prefix:
+
+- `feat/auction-countdown-aria`
+- `fix/proxy-bid-tie-breaker`
+- `docs/indian-payment-flows`
+- `test/anti-sniping-edge-cases`
+- `chore/eslint-rules`
+
+## Commit Message Style
+
+We follow Conventional Commits:
+
+- `feat: add proxy bid tie-breaker logic`
+- `fix: prevent bid below minimum increment`
+- `docs: document anti-sniping extension window`
+- `test: add reserve price boundary cases`
+- `refactor: extract currency formatter helper`
+
+Keep commits focused and atomic.
+
+## Pull Request Checklist
+
+Before opening or updating a PR, verify:
+
+- [ ] Your branch is up to date with `main`.
+- [ ] `npm run lint` passes with zero errors.
+- [ ] `npm run typecheck` passes with zero errors.
+- [ ] `npm run test:run` passes all unit tests.
+- [ ] `npm run build` succeeds.
+- [ ] UI changes are mobile-first, keyboard accessible, and avoid em dashes in user-facing copy.
+- [ ] Screenshots or screen recordings are attached for UI changes.
+
+## Testing Requirements
+
+- All new utility functions should have unit tests under `tests/`.
+- **Critical paths require extra rigor**: Code touching **bidding logic, money calculations, auction closing, or disputes** MUST include thorough unit tests (covering boundary values and invalid inputs) and will undergo extra maintainer review before merging.
+
+## Security and Privacy Rules
+
+- **Never commit secrets**: Do not commit `.env` files, API keys, payment gateway secrets, webhook signing secrets, or database passwords.
+- **No real user data**: Never include real phone numbers, emails, addresses, PAN/Aadhaar numbers, or bank details in seed files, tests, or screenshots. Use clearly synthetic demo data only.
+- **Report vulnerabilities privately**: See [SECURITY.md](./SECURITY.md).
+
+## Non-Code Contributions Are Valued
+
+Great open source projects need more than code. We actively welcome:
+
+- **Documentation**: Clearer onboarding guides, architecture diagrams, and API notes.
+- **Translations (i18n)**: Hindi and regional Indian language localization.
+- **Design and Accessibility**: Mobile layouts, contrast checks, keyboard navigation, and screen reader labels.
+- **Testing and QA**: Edge-case test cases, bug reports with reproduction steps.
+- **Category Research**: Realistic Indian auction categories, condition grading standards, and increment tables.
