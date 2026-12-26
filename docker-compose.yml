@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: reservyn-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: reservyn
+      POSTGRES_PASSWORD: reservyn_dev
+      POSTGRES_DB: reservyn
+    ports:
+      - "5432:5432"
+    volumes:
+      - reservyn_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reservyn -d reservyn"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  reservyn_pgdata:
