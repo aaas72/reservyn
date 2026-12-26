@@ -153,7 +153,7 @@ Reservyn is structured so large cohorts of contributors can work in parallel wit
 
 ## Winter of Code Contributor Note
 
-Welcome Winter of Code contributors! Look for issues labeled `good first issue` and `help wanted`. Before claiming an issue, read [CONTRIBUTING.md](./CONTRIBUTING.md) and [docs/architecture.md](./docs/architecture.md). Changes to bidding math, money handling, auction closing, or disputes require unit tests and maintainer review.
+Welcome Winter of Code contributors! If you are interested in building with us, please **star the repository** to follow updates and help others discover Reservyn. Look for issues labeled `good first issue` and `help wanted`. Before claiming an issue, read [CONTRIBUTING.md](./CONTRIBUTING.md) and [docs/architecture.md](./docs/architecture.md). Changes to bidding math, money handling, auction closing, or disputes require unit tests and maintainer review.
 
 ## License
 
@@ -163,4 +163,4 @@ Why AGPL-3.0? Reservyn is built to stay open and fair. Under AGPL-3.0, anyone wh
 
 ## Project Admin
 
-- **Project Admin**: Yash Mehla (`@yashmehla`) - `[Contact / Discord / GitHub Discussions placeholder]`
+- **Project Admin**: Yash Mehla (`@yashmehla`) - reach out via GitHub Issues or Discussions

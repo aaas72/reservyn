@@ -2,6 +2,8 @@
 
 Thank you for helping build Reservyn, an open source consumer auction portal for India. Whether you are fixing a typo, writing unit tests for proxy bidding, designing accessible components, or translating copy, your work is welcome here.
 
+If you enjoy the project or plan to contribute, please **star the repository** on GitHub to support the community and stay updated.
+
 Please read our [Code of Conduct](./CODE_OF_CONDUCT.md) before participating.
 
 ## How to Pick an Issue
